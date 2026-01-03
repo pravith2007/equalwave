@@ -24,7 +24,11 @@ export async function sendSMSTwilio(
   }
 
   try {
-    const response = await fetch(`${twilioConfig.apiUrl}/send-sms`, {
+    // Use environment variable if available, otherwise use configured URL
+    const apiUrl = import.meta.env.VITE_TWILIO_API_URL || twilioConfig.apiUrl;
+    const endpoint = apiUrl ? `${apiUrl}/send-sms` : '/api/send-sms';
+    
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
